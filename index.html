@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Portofolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #87CEFA, #F8F8FF);
+      color: #333;
+    }
+    header {
+      background: #1E90FF;
+      color: white;
+      padding: 10px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #4682B4;
+    }
+    nav a {
+      padding: 14px 20px;
+      text-decoration: none;
+      color: white;
+    }
+    nav a.active {
+      background: #1E90FF;
+      font-weight: bold;
+    }
+    .container {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px;
+      align-items: center;
+    }
+    .left {
+      flex: 1;
+      padding: 20px;
+      font-size: 20px;
+    }
+    .right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+    .slideshow {
+      max-width: 400px;
+      position: relative;
+    }
+    .slideshow img {
+      width: 100%;
+      display: none;
+    }
+    .slideshow img.active {
+      display: block;
+    }
+    footer {
+      text-align: center;
+      background: #1E90FF;
+      color: white;
+      padding: 10px;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+    }
+    marquee {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <marquee>Selamat datang di website portofolio saya!</marquee>
+  </header>  <nav>
+    <a href="home.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="blog.html">Blog</a>
+    <a href="gallery.html">Gallery</a>
+  </nav>  <main>
+    <!-- Halaman Home -->
+    <div class="container">
+      <div class="left">
+        <p>Selamat datang di web saya</p>
+      </div>
+      <div class="right">
+        <div class="slideshow">
+          <img src="https://via.placeholder.com/400x250?text=Rumah+1" class="active">
+          <img src="https://via.placeholder.com/400x250?text=Rumah+2">
+          <img src="https://via.placeholder.com/400x250?text=Rumah+3">
+        </div>
+      </div>
+    </div>
+  </main>  <footer>
+    &copy; 2025 Website Portofolio
+  </footer>  <script>
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slideshow img');
+
+    function showSlides() {
+      slides.forEach((slide, index) => {
+        slide.classList.remove('active');
+      });
+      slideIndex++;
+      if (slideIndex > slides.length) { slideIndex = 1; }
+      slides[slideIndex - 1].classList.add('active');
+      setTimeout(showSlides, 3000); // ganti gambar tiap 3 detik
+    }
+
+    showSlides();
+  </script></body>
+</html>
